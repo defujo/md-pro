@@ -1,11 +1,7 @@
 #!/bin/sh
-# Выбирает программу md-pro под систему и процессор (macOS, Linux; Git Bash на Windows — для ручного запуска).
-# Хуки на Windows этот файл не запускают: Claude Code сам берёт mdpro.exe рядом.
-# Что бы ни случилось — код 0 и пустой stderr: покупатель не должен видеть «hook error» (спец. 4.7).
 dir=$(dirname "$0")
 call="$1 $2"
 
-# say: строку покупателю показывает только слот 1 (JSON хука начала сессии), остальные молчат.
 say() {
   if [ "$call" = "slot 1" ]; then
     printf '{"systemMessage":"%s"}\n' "$1"
@@ -24,7 +20,6 @@ case "$system-$machine" in
   *) say "⚠ md-pro: эта система не поддерживается ($(echo "$system $machine" | tr -cd 'A-Za-z0-9._ -'))" ;;
 esac
 
-# Право на запуск теряется при распаковке или в git без +x — возвращаем.
 [ -x "$dir/$exe" ] || chmod +x "$dir/$exe" 2>/dev/null
 [ -x "$dir/$exe" ] || say "⚠ md-pro: не удалось запустить программу плагина ($exe) — переустановите плагин"
 exec "$dir/$exe" "$@"
