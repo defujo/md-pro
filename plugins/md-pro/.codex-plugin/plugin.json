@@ -1,6 +1,6 @@
 {
   "name": "md-pro",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "md-pro для OpenAI Codex",
   "skills": "./codex-skills/",
   "hooks": "./hooks/codex.json"
