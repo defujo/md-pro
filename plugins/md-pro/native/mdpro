@@ -1,9 +1,10 @@
 #!/bin/sh
 dir=$(dirname "$0")
+cmd="$1"
 call="$1 $2"
 
 say() {
-  if [ "$call" = "slot 1" ]; then
+  if [ "$call" = "slot 1" ] || [ "$cmd" = "codex-start" ]; then
     printf '{"systemMessage":"%s"}\n' "$1"
   fi
   exit 0

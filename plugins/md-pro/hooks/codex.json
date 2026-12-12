@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/native/mdpro\" codex-start",
+            "commandWindows": "& \"${PLUGIN_ROOT}/native/mdpro.exe\" codex-start",
+            "timeout": 5,
+            "additionalContextLimit": 0
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/native/mdpro\" codex-prompt",
+            "commandWindows": "& \"${PLUGIN_ROOT}/native/mdpro.exe\" codex-prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
